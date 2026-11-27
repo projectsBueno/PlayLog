@@ -1,0 +1,12 @@
+# Tus datos y ajustes personales (no se suben a ningún repositorio)
+datos/
+playlog.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Interfaz: las librerías de Node se descargan con "npm install"
+interfaz/node_modules/

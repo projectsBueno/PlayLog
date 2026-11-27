@@ -1,0 +1,157 @@
+/* =====================================================================
+   ESTILO CYBERPUNK · ciudad de neón: amarillo de advertencia, cian y magenta
+   ===================================================================== */
+
+[data-estilo="cyberpunk"] {
+  color-scheme: dark;
+  font-size: 106.25%;                  /* Rajdhani es estrecha: algo más grande se lee mejor */
+  --cian: #00F0FF;
+  --magenta: #FF2A6D;
+  --fondo: #0A0A0F;
+  --fondo-app:
+    linear-gradient(rgb(0 240 255 / .035) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, rgb(0 240 255 / .035) 1px, transparent 1px) 0 0 / 32px 100%,
+    radial-gradient(ellipse 60% 45% at 100% -5%, rgb(255 42 109 / .16), transparent 60%),
+    radial-gradient(ellipse 55% 45% at -5% 105%, rgb(0 240 255 / .11), transparent 60%),
+    #0A0A0F;
+  --superficie: #121219;
+  --superficie-2: #191922;
+  --superficie-3: #22222E;
+  --superficie-cristal: rgb(12 12 18 / .9);
+  --borde: #2A2A38;
+  --borde-fuerte: #3F3F55;
+  --texto: #E8F0F2;
+  --texto-suave: #8E95A8;
+  --texto-tenue: #636A7C;
+  --capa: 220 240 255;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / .6);
+  --sombra-2: 0 14px 30px -14px rgb(0 0 0 / .9);
+  --sombra-3: 0 30px 80px -24px rgb(0 0 0 / .95);
+  --brillo-interior: inset 0 1px 0 rgb(255 255 255 / .03);
+  --verde: #00FF9C;
+  --rojo: #FF2A6D;
+  --acento: #F3E600;
+  --acento-rgb: 243 230 0;
+  --acento-legible: #F3E600;
+  --sobre-acento: #0A0A0F;
+  --grad-marca: linear-gradient(90deg, #F3E600 0%, #FFD200 100%);
+  --logo-1: #F3E600; --logo-2: #F3E600; --logo-3: #FFC400; --logo-figura: #0A0A0F;
+  --radio-1: 0; --radio-2: 0; --radio-3: 0; --radio-4: 0; --radio-boton: 0; --radio-portada: 0; --radio-chip: 0;
+  --chaflan: 14px;                     /* tamaño de las esquinas cortadas en diagonal */
+  --fuente-titulos: 'Russo One', 'Arial Black', system-ui, sans-serif;
+  --fuente-cuerpo: 'Rajdhani', 'Arial Narrow', system-ui, sans-serif;
+  --peso-titulos: 400;
+  --espaciado-titulos: .03em;
+  --transformar-titulos: uppercase;
+}
+
+[data-estilo="cyberpunk"][data-tema="claro"] {
+  color-scheme: light;
+  --cian: #0093A6;
+  --magenta: #D6145A;
+  --fondo: #E9EAEC;
+  --fondo-app:
+    linear-gradient(rgb(17 19 23 / .05) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, rgb(17 19 23 / .05) 1px, transparent 1px) 0 0 / 32px 100%,
+    radial-gradient(ellipse 60% 45% at 100% -5%, rgb(214 20 90 / .10), transparent 60%),
+    radial-gradient(ellipse 55% 45% at -5% 105%, rgb(0 147 166 / .10), transparent 60%),
+    #E9EAEC;
+  --superficie: #FAFAFB;
+  --superficie-2: #EFF0F2;
+  --superficie-3: #E3E5E9;
+  --superficie-cristal: rgb(245 246 247 / .92);
+  --borde: #D2D5DB;
+  --borde-fuerte: #A9AEB8;
+  --texto: #111317;
+  --texto-suave: #4E5563;
+  --texto-tenue: #7A808C;
+  --capa: 17 19 23;
+  --sombra-1: 0 1px 2px rgb(17 19 23 / .12);
+  --sombra-2: 0 12px 28px -14px rgb(17 19 23 / .3);
+  --sombra-3: 0 30px 70px -24px rgb(17 19 23 / .4);
+  --brillo-interior: inset 0 1px 0 rgb(255 255 255 / .8);
+  --verde: #00875A;
+  --rojo: #D6145A;
+  --acento-legible: #B0104A;
+}
+
+/* Todo recto, y las piezas principales con una esquina cortada */
+[data-estilo="cyberpunk"] *, [data-estilo="cyberpunk"] *::before, [data-estilo="cyberpunk"] *::after { border-radius: 0 !important; }
+[data-estilo="cyberpunk"] .boton.cargando::after { border-radius: 50% !important; }
+[data-estilo="cyberpunk"] :is(.panel:not(.panel--suave), .marcador, .modal, .tarjeta-saga, .tarjeta-lista, .opcion-descarga, .menu-flotante, .aviso, .ahora__interior) {
+  clip-path: polygon(0 0, calc(100% - var(--chaflan)) 0, 100% var(--chaflan), 100% 100%, var(--chaflan) 100%, 0 calc(100% - var(--chaflan)));
+}
+[data-estilo="cyberpunk"] .ahora { clip-path: polygon(0 0, calc(100% - var(--chaflan)) 0, 100% var(--chaflan), 100% 100%, var(--chaflan) 100%, 0 calc(100% - var(--chaflan))); }
+[data-estilo="cyberpunk"] .ahora::after { inset: 2px; filter: blur(30px); }
+[data-estilo="cyberpunk"] .boton:not(.boton--icono):not(.boton--fantasma) {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+[data-estilo="cyberpunk"] .boton:focus-visible { outline-offset: -4px; }
+[data-estilo="cyberpunk"] .portada { clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+[data-estilo="cyberpunk"] :is(.fila-juego__mini, .actividad__mini, .paleta__mini, .tabla-juegos__mini, .sugerencia) .portada { clip-path: none; }
+@media (max-width: 720px) { [data-estilo="cyberpunk"] .modal { clip-path: polygon(0 0, calc(100% - var(--chaflan)) 0, 100% var(--chaflan), 100% 100%, 0 100%); } }
+
+/* Franja de "peligro" amarilla y negra arriba de cada ventana */
+[data-estilo="cyberpunk"] .modal::before {
+  content: ""; position: absolute; z-index: 4; top: 0; left: 0; right: 0; height: 5px; pointer-events: none;
+  background: repeating-linear-gradient(-45deg, var(--acento) 0 9px, #0A0A0F 9px 18px);
+}
+[data-estilo="cyberpunk"] .panel:not(.panel--suave):not(.panel--sin-relleno) { border-left: 3px solid var(--acento); }
+[data-estilo="cyberpunk"] .marcador { border-top: 3px solid var(--magenta); }
+
+/* --- Títulos: mayúsculas con desdoblamiento de color (efecto "glitch") --- */
+[data-estilo="cyberpunk"] .cabecera-pagina__titulo {
+  text-shadow: 3px 0 0 rgb(255 42 109 / .8), -3px 0 0 rgb(0 240 255 / .7);
+  animation: glitch-entrada 700ms steps(1) 120ms both;
+}
+[data-estilo="cyberpunk"][data-tema="claro"] .cabecera-pagina__titulo { text-shadow: 2px 0 0 rgb(214 20 90 / .55), -2px 0 0 rgb(0 147 166 / .55); }
+@keyframes glitch-entrada {
+  0% { clip-path: inset(0 0 60% 0); translate: -6px 0; }
+  15% { clip-path: inset(40% 0 20% 0); translate: 5px 0; }
+  30% { clip-path: inset(10% 0 70% 0); translate: -3px 0; }
+  45% { clip-path: inset(70% 0 0 0); translate: 4px 0; }
+  60% { clip-path: none; translate: 0 0; }
+  100% { clip-path: none; translate: 0 0; }
+}
+[data-estilo="cyberpunk"] .cabecera-pagina__antetitulo { color: var(--cian); letter-spacing: .24em; }
+[data-estilo="cyberpunk"] .cabecera-pagina__antetitulo::before { width: 26px; height: 7px; background: repeating-linear-gradient(-45deg, var(--acento) 0 4px, transparent 4px 8px); }
+[data-estilo="cyberpunk"] .titulo-seccion h2::before { width: 10px; height: 10px; background: var(--acento); }
+[data-estilo="cyberpunk"] .titulo-seccion h2::after { content: "//"; color: var(--magenta); font-size: .8em; margin-left: -2px; }
+[data-estilo="cyberpunk"] .marca__nombre { letter-spacing: .1em; }
+[data-estilo="cyberpunk"] .marca:hover .marca__nombre { animation: glitch-entrada 500ms steps(1); }
+[data-estilo="cyberpunk"] :is(.ficha__titulo) { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+[data-estilo="cyberpunk"] .grupo-letra { color: var(--cian); }
+[data-estilo="cyberpunk"] :is(.tarjeta-juego__titulo, .fila-juego__titulo) { font-weight: 700; }
+
+/* --- Botones y navegación --- */
+[data-estilo="cyberpunk"] .boton { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+[data-estilo="cyberpunk"] .boton--primario { background: var(--acento); color: #0A0A0F; box-shadow: none; }
+[data-estilo="cyberpunk"] .boton--primario:hover:not(:disabled) { background: #FFF45C; box-shadow: none; filter: none; }
+[data-estilo="cyberpunk"] .boton--acento { color: var(--cian); background: rgb(0 240 255 / .08); border-color: rgb(0 240 255 / .4); }
+[data-estilo="cyberpunk"][data-tema="claro"] .boton--acento { background: rgb(0 147 166 / .1); border-color: rgb(0 147 166 / .45); }
+[data-estilo="cyberpunk"] .boton:not(.boton--primario):not(.boton--fantasma):hover:not(:disabled) { border-color: var(--cian); color: var(--cian); }
+[data-estilo="cyberpunk"] .boton-flotante { background: var(--acento); box-shadow: 0 0 0 2px #0A0A0F, 0 0 0 3px var(--acento), 0 14px 30px -10px rgb(0 0 0 / .8); }
+[data-estilo="cyberpunk"] .nav-principal { background: transparent; border-color: transparent; }
+[data-estilo="cyberpunk"] .nav-principal__enlace { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+[data-estilo="cyberpunk"] .nav-principal__indicador { background: rgb(var(--acento-rgb) / .1); box-shadow: inset 0 -3px 0 var(--acento); }
+[data-estilo="cyberpunk"][data-tema="claro"] .nav-principal__indicador { background: rgb(var(--acento-rgb) / .35); box-shadow: inset 0 -3px 0 #111317; }
+[data-estilo="cyberpunk"][data-tema="claro"] .nav-principal__enlace[aria-current="page"] { color: #111317; }
+[data-estilo="cyberpunk"] .pestanas__indicador { height: 3px; }
+[data-estilo="cyberpunk"] .chip-estado { text-transform: uppercase; letter-spacing: .06em; }
+[data-estilo="cyberpunk"] .chip-estado::before { width: 6px; height: 6px; }
+
+/* --- Portadas: borde de neón al pasar --- */
+@media (hover: hover) {
+  [data-estilo="cyberpunk"] .tarjeta-juego:hover .portada { box-shadow: none; outline: 2px solid var(--cian); outline-offset: -2px; }
+}
+[data-estilo="cyberpunk"] .portada__nota { background: var(--acento); color: #0A0A0F; border: 0; box-shadow: none; }
+[data-estilo="cyberpunk"] .portada__estado { height: 5px; }
+
+/* --- Detalles --- */
+[data-estilo="cyberpunk"] .entrada:focus { box-shadow: 0 0 0 1px var(--cian); border-color: var(--cian); }
+[data-estilo="cyberpunk"] .progreso > i { background: repeating-linear-gradient(90deg, var(--acento) 0 6px, transparent 6px 8px); }
+[data-estilo="cyberpunk"] .barra-nota__segmentos i { height: 10px; }
+[data-estilo="cyberpunk"] .aviso { border-left: 3px solid var(--acento); }
+[data-estilo="cyberpunk"][data-tema="claro"] .aviso { background: #111317; }
+[data-estilo="cyberpunk"] .vacio { border-color: rgb(var(--acento-rgb) / .45); }
+[data-estilo="cyberpunk"] .ficha__notas { border-left-color: var(--magenta); background: rgb(255 42 109 / .06); }

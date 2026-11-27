@@ -1,0 +1,25 @@
+/* Tipografías: van dentro de la app (carpeta public/fuentes), así funcionan sin internet.
+   El navegador solo descarga las del estilo que estés usando. Licencias en public/fuentes/LICENCIAS.txt */
+
+@font-face { font-family: 'Chakra Petch'; src: url('/fuentes/chakra-petch-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('/fuentes/chakra-petch-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url('/fuentes/chakra-petch-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('/fuentes/figtree-variable.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cinzel'; src: url('/fuentes/cinzel-variable.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cinzel Decorative'; src: url('/fuentes/cinzel-decorative-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'EB Garamond'; src: url('/fuentes/eb-garamond-variable.woff2') format('woff2'); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'EB Garamond'; src: url('/fuentes/eb-garamond-italic-variable.woff2') format('woff2'); font-weight: 400 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Orbitron'; src: url('/fuentes/orbitron-variable.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Exo 2'; src: url('/fuentes/exo2-variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Share Tech Mono'; src: url('/fuentes/share-tech-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Russo One'; src: url('/fuentes/russo-one-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rajdhani'; src: url('/fuentes/rajdhani-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rajdhani'; src: url('/fuentes/rajdhani-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rajdhani'; src: url('/fuentes/rajdhani-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Press Start 2P'; src: url('/fuentes/press-start-2p-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('/fuentes/space-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Space Mono'; src: url('/fuentes/space-mono-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'VT323'; src: url('/fuentes/vt323-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 128%; }   /* es una letra "pequeña": se agranda para igualarla al resto */
+@font-face { font-family: 'Audiowide'; src: url('/fuentes/audiowide-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Outfit'; src: url('/fuentes/outfit-variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Yellowtail'; src: url('/fuentes/yellowtail-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }

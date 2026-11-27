@@ -1,0 +1,23 @@
+{
+  "name": "playlog-interfaz",
+  "private": true,
+  "version": "4.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tsconfig/svelte": "^5.0.9",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^1.81.0",
+    "svelte-dnd-action": "^0.9.81"
+  }
+}

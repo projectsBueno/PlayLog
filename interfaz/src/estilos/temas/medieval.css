@@ -1,0 +1,179 @@
+/* =====================================================================
+   ESTILO MEDIEVAL · pergamino, oro viejo y lacre
+   ---------------------------------------------------------------------
+   Así funciona un estilo: solo cambia las VARIABLES (colores, letras, esquinas) que define
+   base.css y añade unos pocos ADORNOS. Los componentes no saben nada de estilos: leen
+   var(--acento), var(--superficie)... y se pintan con lo que haya.
+   Todo cuelga de [data-estilo="medieval"], un atributo que la app pone en <html>.
+   ===================================================================== */
+
+/* --- Oscuro: madera y cuero a la luz de las velas --- */
+[data-estilo="medieval"] {
+  color-scheme: dark;
+  font-size: 106.25%;                 /* EB Garamond es "pequeña": todo el texto un 6 % más grande */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .48 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.32'/%3E%3C/svg%3E");
+  --fondo: #16100A;
+  --fondo-app:
+    var(--grano),
+    radial-gradient(ellipse 80% 55% at 50% -12%, rgb(201 162 74 / .17), transparent 65%),
+    radial-gradient(ellipse 130% 90% at 50% 125%, rgb(0 0 0 / .6), transparent 60%),
+    linear-gradient(180deg, #1C150D 0%, #120D08 100%);
+  --superficie: #221911;
+  --superficie-2: #2F2317;
+  --superficie-3: #3A2C1C;
+  --superficie-cristal: rgb(28 20 12 / .9);
+  --borde: #4D3B22;
+  --borde-fuerte: #7A5F33;
+  --texto: #F1E4C4;
+  --texto-suave: #BFA97C;
+  --texto-tenue: #8E7A55;
+  --capa: 255 236 196;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / .5);
+  --sombra-2: 0 14px 30px -14px rgb(0 0 0 / .85);
+  --sombra-3: 0 30px 80px -20px rgb(0 0 0 / .9);
+  --brillo-interior: inset 0 1px 0 rgb(255 236 196 / .06);
+  --verde: #9CC26B;
+  --rojo: #E0644A;
+  --acento: #C9A24A;
+  --acento-rgb: 201 162 74;
+  --acento-legible: #F3DFA6;
+  --sobre-acento: #2A1A07;
+  --grad-marca: linear-gradient(135deg, #F6DE92 0%, #C9A24A 50%, #8A6526 100%);
+  --marco: rgb(201 162 74 / .32);                       /* filete dorado interior de los paneles */
+  --remache: rgb(214 178 96 / .8);
+  --logo-1: #F6DE92; --logo-2: #C9A24A; --logo-3: #8A6526; --logo-figura: #2A1A07;
+  --radio-1: 3px; --radio-2: 4px; --radio-3: 6px; --radio-4: 8px;
+  --radio-boton: 4px; --radio-portada: 4px; --radio-chip: 4px;
+  --fuente-titulos: 'Cinzel', 'Times New Roman', Georgia, serif;
+  --fuente-cuerpo: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --peso-titulos: 700;
+  --espaciado-titulos: .03em;
+  --transformar-titulos: none;
+}
+
+/* --- Claro: pergamino viejo y sello de lacre --- */
+[data-estilo="medieval"][data-tema="claro"] {
+  color-scheme: light;
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.28'/%3E%3C/svg%3E");
+  --manchas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .14 0 0 -1.4 0 .62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.5'/%3E%3C/svg%3E");
+  --fondo: #E8DAB8;
+  --fondo-app:
+    var(--grano), var(--manchas),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgb(120 80 30 / .22) 100%),
+    linear-gradient(180deg, #EBDDBC 0%, #E2D2AC 100%);
+  --superficie: #F4EAD0;
+  --superficie-2: #EADCB9;
+  --superficie-3: #E0CFA6;
+  --superficie-cristal: rgb(240 228 198 / .93);
+  --borde: #CDB78C;
+  --borde-fuerte: #A88B57;
+  --texto: #2E2112;
+  --texto-suave: #6B5535;
+  --texto-tenue: #8C7752;
+  --capa: 70 45 10;
+  --sombra-1: 0 1px 2px rgb(90 60 20 / .18);
+  --sombra-2: 0 12px 28px -14px rgb(90 60 20 / .45);
+  --sombra-3: 0 30px 70px -24px rgb(70 45 10 / .5);
+  --brillo-interior: inset 0 1px 0 rgb(255 250 235 / .7);
+  --verde: #4F7A2B;
+  --rojo: #A3301F;
+  --acento: #8E2B1E;
+  --acento-rgb: 142 43 30;
+  --acento-legible: #8E2B1E;
+  --sobre-acento: #FBF1DC;
+  --grad-marca: linear-gradient(135deg, #C2543B 0%, #8E2B1E 50%, #5A140B 100%);
+  --marco: rgb(142 43 30 / .22);
+  --remache: rgb(142 43 30 / .55);
+  --logo-1: #C2543B; --logo-2: #8E2B1E; --logo-3: #5A140B; --logo-figura: #FBF1DC;
+}
+
+/* Esquinas: casi rectas en todo (pergamino y madera no son redondos) */
+[data-estilo="medieval"] * { border-radius: 4px !important; }
+[data-estilo="medieval"] :is(.ahora__en-vivo i, .tarjeta-juego__marca, .acento span, .interruptor__pista, .boton--redondo) { border-radius: 99px !important; }
+[data-estilo="medieval"] :is(.capa-modal, .barra-superior, .barra-inferior, .tabla-juegos, .tabla-juegos td, .tabla-juegos th, .portada__img, .ahora__fondo, .ficha__fondo, .ficha__resplandor) { border-radius: 0 !important; }
+@media (max-width: 720px) { [data-estilo="medieval"] .modal { border-radius: 8px 8px 0 0 !important; } }
+
+/* --- Paneles: doble marco dorado y cuatro remaches --- */
+[data-estilo="medieval"] :is(.panel:not(.panel--suave):not(.panel--sin-relleno), .marcador) {
+  background:
+    radial-gradient(circle at 9px 9px, var(--remache) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at calc(100% - 9px) 9px, var(--remache) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--remache) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--remache) 0 1.6px, transparent 2.3px),
+    linear-gradient(180deg, rgb(var(--capa) / .035), transparent 45%),
+    var(--superficie);
+  box-shadow: inset 0 0 0 3px var(--superficie), inset 0 0 0 4px var(--marco), var(--sombra-2);
+}
+[data-estilo="medieval"] .modal { box-shadow: inset 0 0 0 4px var(--superficie), inset 0 0 0 5px var(--marco), var(--sombra-3); }
+[data-estilo="medieval"] .modal__pie { background: rgb(var(--capa) / .03); }
+
+/* --- Títulos: capitulares doradas (o tinta roja en pergamino) --- */
+[data-estilo="medieval"] .cabecera-pagina__titulo {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif; letter-spacing: .01em;
+  background: linear-gradient(180deg, #FCEDB9 0%, #DDB860 46%, #A27631 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / .5));
+  padding-bottom: .06em;
+}
+[data-estilo="medieval"][data-tema="claro"] .cabecera-pagina__titulo {
+  background: linear-gradient(180deg, #B4432E 0%, #8E2B1E 55%, #5E170D 100%);
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1px 0 rgb(255 248 230 / .8));
+}
+[data-estilo="medieval"] .cabecera-pagina__antetitulo { font-family: var(--fuente-titulos); letter-spacing: .24em; }
+[data-estilo="medieval"] .cabecera-pagina__antetitulo::before,
+[data-estilo="medieval"] .cabecera-pagina__antetitulo::after {
+  content: "⚜"; width: auto; height: auto; background: none; font-size: 1.15em; letter-spacing: 0; color: var(--acento);
+}
+[data-estilo="medieval"] .titulo-seccion h2::before {
+  content: "❦"; width: auto; height: auto; background: none; color: var(--acento); font-size: .95em;
+}
+[data-estilo="medieval"] .grupo-letra { font-family: 'Cinzel Decorative', serif; }
+[data-estilo="medieval"] .grupo-letra::after { background: linear-gradient(90deg, var(--marco), transparent); height: 2px; }
+[data-estilo="medieval"] .marca__nombre { font-family: 'Cinzel Decorative', serif; letter-spacing: .06em; text-transform: none; font-size: 1.3rem; }
+[data-estilo="medieval"] :is(.nav-principal__enlace, .barra-inferior__enlace, .pestanas__boton, .segmentado__opcion, .chip, .menu-flotante__titulo) { font-family: var(--fuente-titulos); letter-spacing: .03em; }
+[data-estilo="medieval"] .nav-principal__indicador { background: rgb(var(--acento-rgb) / .14); box-shadow: inset 0 0 0 1px rgb(var(--acento-rgb) / .45), inset 0 -2px 0 var(--acento); }
+[data-estilo="medieval"] .modal__titulo { font-size: 1.4rem; }
+[data-estilo="medieval"] :is(.ficha__titulo, .ahora__titulo) { letter-spacing: .01em; }
+
+/* --- Botones: oro batido / lacre --- */
+[data-estilo="medieval"] .boton { font-family: var(--fuente-titulos); font-weight: 700; letter-spacing: .04em; font-size: .86rem; }
+[data-estilo="medieval"] .boton--primario {
+  background: linear-gradient(180deg, #F4DC92 0%, #CDA651 47%, #A57D35 53%, #C9A24A 100%);
+  color: #2A1A07; border: 1px solid #7A5A22;
+  text-shadow: 0 1px 0 rgb(255 240 200 / .55);
+  box-shadow: inset 0 1px 0 rgb(255 245 210 / .7), inset 0 -2px 0 rgb(90 60 20 / .35), 0 8px 18px -10px rgb(0 0 0 / .9);
+}
+[data-estilo="medieval"] .boton--primario:hover:not(:disabled) {
+  background: linear-gradient(180deg, #F8E4A6 0%, #D6B05A 47%, #AE8540 53%, #D2AC55 100%); border-color: #7A5A22;
+  box-shadow: inset 0 1px 0 rgb(255 245 210 / .8), inset 0 -2px 0 rgb(90 60 20 / .35), 0 10px 22px -10px rgb(201 162 74 / .7);
+}
+[data-estilo="medieval"][data-tema="claro"] .boton--primario {
+  background: radial-gradient(120% 140% at 30% 20%, #C9583F 0%, #8E2B1E 55%, #651A10 100%);
+  color: #FBF1DC; border-color: #5A140B; text-shadow: 0 1px 0 rgb(60 10 5 / .6);
+  box-shadow: inset 0 1px 0 rgb(255 200 180 / .35), inset 0 -2px 0 rgb(40 5 0 / .3), 0 8px 18px -10px rgb(90 20 10 / .7);
+}
+[data-estilo="medieval"][data-tema="claro"] .boton--primario:hover:not(:disabled) {
+  background: radial-gradient(120% 140% at 30% 20%, #D46549 0%, #9A3123 55%, #6E1D12 100%); border-color: #5A140B;
+}
+[data-estilo="medieval"] .boton-flotante { border: 1px solid #7A5A22; box-shadow: inset 0 1px 0 rgb(255 245 210 / .6), 0 14px 30px -10px rgb(0 0 0 / .8); }
+
+/* --- Portadas: enmarcadas como un retablo --- */
+[data-estilo="medieval"] .portada { box-shadow: 0 0 0 1px rgb(var(--acento-rgb) / .45), var(--sombra-2); }
+[data-estilo="medieval"] .portada::after {
+  box-shadow: inset 0 0 0 1px rgb(255 236 196 / .14), inset 0 0 0 3px rgb(0 0 0 / .22);
+  background: linear-gradient(155deg, rgb(255 236 196 / .1), transparent 40%);
+}
+[data-estilo="medieval"] .portada__nota { background: rgb(30 20 10 / .85); border-color: rgb(201 162 74 / .55); color: #F3DFA6; }
+@media (hover: hover) {
+  [data-estilo="medieval"] .tarjeta-juego:hover .portada { box-shadow: 0 0 0 1px var(--acento), 0 22px 40px -18px rgb(var(--acento-rgb) / .6), var(--sombra-2); }
+}
+
+/* --- Detalles --- */
+[data-estilo="medieval"] .chip-estado { font-family: var(--fuente-titulos); letter-spacing: .03em; }
+[data-estilo="medieval"] .ficha__notas { font-style: italic; border-left-width: 2px; }
+[data-estilo="medieval"] .ficha__notas::first-letter { font-family: 'Cinzel Decorative', serif; font-style: normal; font-size: 2.3em; float: left; line-height: .9; margin: 4px 8px 0 0; color: var(--acento); }
+[data-estilo="medieval"] .tarjeta-saga, [data-estilo="medieval"] .tarjeta-lista { box-shadow: inset 0 0 0 1px rgb(var(--acento-rgb) / .12), var(--sombra-1); }
+[data-estilo="medieval"] .aviso { border-color: var(--marco); }
+[data-estilo="medieval"][data-tema="claro"] .aviso { background: #2E2112; color: #F4EAD0; }
+[data-estilo="medieval"][data-tema="claro"] .aviso__accion { color: #F0C98A; }
+[data-estilo="medieval"] .vacio { border-style: double; border-width: 3px; border-color: var(--marco); }

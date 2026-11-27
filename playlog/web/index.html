@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es" data-estilo="moderno" data-tema="oscuro" data-acento="ambar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#13101E" />
+    <meta name="description" content="Playlog: tu biblioteca personal de videojuegos." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Playlog" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/iconos/icono.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/iconos/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png" />
+    <title>Playlog</title>
+    <script>
+      // Antes de pintar nada, se aplican los colores que usaste la última vez (guardados en este navegador).
+      // Así no hay un "parpadeo" con los colores por defecto mientras carga la app.
+      try {
+        const a = JSON.parse(localStorage.getItem('playlog-ajustes') || '{}');
+        const h = document.documentElement;
+        const claro = a.tema === 'claro' || (a.tema === 'sistema' && matchMedia('(prefers-color-scheme: light)').matches);
+        h.dataset.estilo = a.estilo || 'moderno';
+        h.dataset.tema = claro ? 'claro' : 'oscuro';
+        if ((a.estilo || 'moderno') === 'moderno') h.dataset.acento = a.acento || 'ambar'; else delete h.dataset.acento;
+        h.dataset.portadas = a.tamano_portadas || 'normal';
+        if (a.animaciones === false || matchMedia('(prefers-reduced-motion: reduce)').matches) h.dataset.movimiento = 'reducido';
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-vkWdV97o.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DwV7TD9W.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Playlog necesita JavaScript para funcionar.</noscript>
+  </body>
+</html>

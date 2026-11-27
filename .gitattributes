@@ -1,0 +1,11 @@
+# Cómo guarda Git los saltos de línea de cada tipo de archivo.
+# Windows usa "CRLF" y Linux/Mac "LF". Si un script de Linux se guarda con los de Windows,
+# deja de funcionar (error: $'\r': command not found), y al revés pasa con los .bat.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.db binary
+*.zip binary

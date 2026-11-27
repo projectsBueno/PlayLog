@@ -1,0 +1,20 @@
+# =====================================================================
+# Ajustes de Playlog
+# ---------------------------------------------------------------------
+# Para usarlos, copia este archivo con el nombre  playlog.toml  (en esta misma carpeta),
+# cambia lo que quieras y vuelve a arrancar Playlog.
+# Las líneas que empiezan por # son comentarios: no hacen nada.
+# =====================================================================
+
+[servidor]
+puerto = 8000              # la dirección será http://<tu-ordenador>:8000
+abrir_navegador = true     # abrir el navegador del ordenador al arrancar
+# host = "127.0.0.1"       # quita el # para que SOLO este ordenador pueda entrar (el móvil no)
+
+[seguridad]
+contrasena = ""            # escribe una entre las comillas y te la pedirá en cada aparato nuevo
+
+[datos]
+# Dónde se guardan la base de datos, las portadas y las copias de seguridad.
+# Si no pones nada, Playlog elige solo (y nunca dentro de Google Drive, OneDrive o Dropbox).
+# carpeta = "C:/PlaylogDatos"

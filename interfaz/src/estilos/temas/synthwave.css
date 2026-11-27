@@ -1,0 +1,141 @@
+/* =====================================================================
+   ESTILO SYNTHWAVE · atardecer de los 80: sol a rayas, rejilla de neón y letras cromadas
+   El paisaje del fondo es un dibujo SVG (public/decoracion/synthwave-*.svg).
+   ===================================================================== */
+
+[data-estilo="synthwave"] {
+  color-scheme: dark;
+  --cian: #2DE2E6;
+  --rosa: #FF2BD6;
+  --fondo: #120725;
+  --fondo-app: linear-gradient(180deg, #0B0320 0%, #1A0838 42%, #3B0D5E 70%, #12031F 100%);
+  --superficie: #1D0D38;
+  --superficie-2: #27124A;
+  --superficie-3: #32185C;
+  --superficie-cristal: rgb(24 10 46 / .86);
+  --borde: #3E1E66;
+  --borde-fuerte: #5E2E94;
+  --texto: #FDEBFF;
+  --texto-suave: #C59BE0;
+  --texto-tenue: #8E68AD;
+  --capa: 255 200 255;
+  --sombra-1: 0 1px 2px rgb(10 0 25 / .6);
+  --sombra-2: 0 16px 34px -16px rgb(10 0 25 / .9);
+  --sombra-3: 0 30px 80px -24px rgb(10 0 25 / .95);
+  --brillo-interior: inset 0 1px 0 rgb(255 200 255 / .06);
+  --verde: #2DE2E6;
+  --rojo: #FF4D6D;
+  --acento: #FF2BD6;
+  --acento-rgb: 255 43 214;
+  --acento-legible: #FF9BEA;
+  --sobre-acento: #1A0420;
+  --grad-marca: linear-gradient(135deg, #FFD319 0%, #FF6C11 45%, #FF2BD6 100%);
+  --cromo: linear-gradient(180deg, #FFFFFF 0%, #FFE6FA 40%, #FF8BEA 52%, #8E2BC9 53%, #C46BFF 75%, #FFB8F2 100%);
+  --logo-1: #FFD319; --logo-2: #FF6C11; --logo-3: #FF2BD6; --logo-figura: #1A0420;
+  --radio-1: 8px; --radio-2: 12px; --radio-3: 18px; --radio-4: 24px;
+  --radio-boton: 12px; --radio-portada: 10px; --radio-chip: 999px;
+  --fuente-titulos: 'Audiowide', 'Trebuchet MS', system-ui, sans-serif;
+  --fuente-cuerpo: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-guion: 'Yellowtail', 'Brush Script MT', cursive;
+  --peso-titulos: 400;
+  --espaciado-titulos: .02em;
+  --transformar-titulos: none;
+}
+
+/* Claro: la versión pastel ("vaporwave") */
+[data-estilo="synthwave"][data-tema="claro"] {
+  color-scheme: light;
+  --cian: #13B5B1;
+  --rosa: #FF5FA2;
+  --fondo: #FCE9F1;
+  --fondo-app: linear-gradient(180deg, #C9F6F2 0%, #FFE0EE 50%, #F2C9EA 100%);
+  --superficie: #FFF7FB;
+  --superficie-2: #FBEAF4;
+  --superficie-3: #F5DCEC;
+  --superficie-cristal: rgb(255 247 251 / .88);
+  --borde: #F0CFE3;
+  --borde-fuerte: #DFA9CB;
+  --texto: #2A1638;
+  --texto-suave: #6A4C7E;
+  --texto-tenue: #9479A6;
+  --capa: 80 20 90;
+  --sombra-1: 0 1px 2px rgb(120 40 110 / .1);
+  --sombra-2: 0 14px 30px -14px rgb(120 40 110 / .3);
+  --sombra-3: 0 30px 70px -24px rgb(120 40 110 / .38);
+  --brillo-interior: inset 0 1px 0 rgb(255 255 255 / .8);
+  --verde: #0E9A8F;
+  --rojo: #E0336B;
+  --acento: #13B5B1;
+  --acento-rgb: 19 181 177;
+  --acento-legible: #0B7F86;
+  --sobre-acento: #FFFFFF;
+  --grad-marca: linear-gradient(135deg, #7FF0E8 0%, #13B5B1 50%, #0B7F86 100%);
+  --cromo: linear-gradient(180deg, #0B7F86 0%, #13B5B1 48%, #FF5FA2 52%, #FF8FC0 100%);
+  --logo-1: #7FF0E8; --logo-2: #13B5B1; --logo-3: #0B7F86; --logo-figura: #FFFFFF;
+}
+
+/* --- El paisaje: sol a rayas, montañas y rejilla (fijo detrás de todo) --- */
+[data-estilo="synthwave"] .app:not(.app--con-fondo)::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('/decoracion/synthwave-oscuro.svg') 50% 100% / cover no-repeat;
+  opacity: .5;                     /* atenuado para que el texto que va encima se lea bien */
+}
+[data-estilo="synthwave"][data-tema="claro"] .app:not(.app--con-fondo)::before { background-image: url('/decoracion/synthwave-claro.svg'); opacity: .6; }
+
+/* --- Paneles con borde de neón --- */
+[data-estilo="synthwave"] :is(.panel:not(.panel--suave), .marcador, .modal, .tarjeta-saga, .tarjeta-lista, .tabla-contenedor) {
+  border-color: rgb(var(--acento-rgb) / .24);
+  box-shadow: 0 0 0 1px rgb(45 226 230 / .05), 0 24px 50px -30px rgb(255 43 214 / .55), var(--brillo-interior);
+}
+[data-estilo="synthwave"][data-tema="claro"] :is(.panel:not(.panel--suave), .marcador, .modal, .tarjeta-saga, .tarjeta-lista, .tabla-contenedor) {
+  border-color: rgb(255 95 162 / .3); box-shadow: 0 20px 44px -28px rgb(255 95 162 / .55), var(--brillo-interior);
+}
+[data-estilo="synthwave"] :is(.tarjeta-saga, .tarjeta-lista):hover { border-color: var(--cian); box-shadow: 0 0 0 1px var(--cian), 0 0 34px -8px var(--cian), 0 24px 50px -24px rgb(255 43 214 / .7); }
+
+/* --- Títulos cromados y letra "a mano" de neón --- */
+[data-estilo="synthwave"] .cabecera-pagina__titulo {
+  background: var(--cromo); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px rgb(255 43 214 / .5)) drop-shadow(0 3px 0 rgb(30 0 50 / .6));
+  padding-bottom: .05em;
+}
+[data-estilo="synthwave"][data-tema="claro"] .cabecera-pagina__titulo { filter: drop-shadow(0 2px 0 rgb(255 255 255 / .8)); }
+[data-estilo="synthwave"] .cabecera-pagina__antetitulo {
+  font-family: var(--fuente-guion); font-size: 1.7rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+  color: var(--cian); text-shadow: 0 0 12px rgb(45 226 230 / .75); margin-bottom: 0; rotate: -3deg; transform-origin: left;
+}
+[data-estilo="synthwave"][data-tema="claro"] .cabecera-pagina__antetitulo { color: #FF5FA2; text-shadow: 0 0 10px rgb(255 95 162 / .45); }
+[data-estilo="synthwave"] .cabecera-pagina__antetitulo::before { display: none; }
+[data-estilo="synthwave"] .titulo-seccion h2 { text-shadow: 0 0 14px rgb(var(--acento-rgb) / .35); }
+[data-estilo="synthwave"] .titulo-seccion h2::before { width: 5px; box-shadow: 0 0 10px rgb(255 108 17 / .8); }
+[data-estilo="synthwave"] .marca__nombre { letter-spacing: .1em; filter: drop-shadow(0 0 8px rgb(255 43 214 / .55)); }
+[data-estilo="synthwave"] .grupo-letra { color: var(--cian); text-shadow: 0 0 10px rgb(45 226 230 / .5); }
+[data-estilo="synthwave"] .marcador__numero { text-shadow: 0 0 18px rgb(var(--acento-rgb) / .35); }
+
+/* --- Botones y navegación con brillo de neón --- */
+[data-estilo="synthwave"] .boton--primario { box-shadow: 0 0 0 1px rgb(255 211 25 / .3), 0 10px 30px -10px rgb(255 43 214 / .9), inset 0 1px 0 rgb(255 255 255 / .4); }
+[data-estilo="synthwave"] .boton--primario:hover:not(:disabled) { box-shadow: 0 0 0 1px rgb(255 211 25 / .5), 0 12px 38px -8px rgb(255 43 214 / 1), inset 0 1px 0 rgb(255 255 255 / .45); }
+[data-estilo="synthwave"][data-tema="claro"] .boton--primario { box-shadow: 0 10px 26px -12px rgb(19 181 177 / .9), inset 0 1px 0 rgb(255 255 255 / .45); }
+[data-estilo="synthwave"] .boton:not(.boton--primario):not(.boton--fantasma):hover:not(:disabled) { border-color: rgb(45 226 230 / .6); box-shadow: 0 0 18px -8px var(--cian); }
+[data-estilo="synthwave"] .nav-principal__indicador { background: rgb(var(--acento-rgb) / .16); box-shadow: inset 0 0 0 1px rgb(var(--acento-rgb) / .45), 0 0 20px -6px rgb(var(--acento-rgb) / .9); }
+[data-estilo="synthwave"] .boton-flotante { box-shadow: 0 0 0 1px rgb(255 211 25 / .35), 0 14px 34px -8px rgb(255 43 214 / .95); }
+
+/* --- Portadas con contorno de neón al pasar --- */
+@media (hover: hover) {
+  [data-estilo="synthwave"] .tarjeta-juego:hover .portada { box-shadow: 0 0 0 2px var(--rosa), 0 0 30px -4px var(--rosa), 0 26px 40px -18px rgb(45 226 230 / .7); }
+}
+[data-estilo="synthwave"] .portada__nota { background: rgb(26 4 32 / .82); border-color: rgb(255 43 214 / .5); color: #FFD319; }
+
+/* Los controles que flotan sobre el paisaje llevan fondo opaco para leerse bien encima del sol */
+[data-estilo="synthwave"] :is(.entrada, .chip, .segmentado, .boton-buscar, .nav-principal, .pestanas) { background-color: color-mix(in srgb, var(--superficie) 86%, transparent); }
+[data-estilo="synthwave"] .boton:is(:not(.boton--primario, .boton--fantasma, .boton--acento, .boton--peligro-lleno)) { background-color: color-mix(in srgb, var(--superficie) 86%, transparent); }
+[data-estilo="synthwave"] .boton:is(:not(.boton--primario, .boton--fantasma, .boton--acento, .boton--peligro-lleno)):hover:not(:disabled) { background-color: var(--superficie-3); }
+[data-estilo="synthwave"] .chip[aria-pressed="true"] { background-color: color-mix(in srgb, var(--color) 22%, var(--superficie)); }
+
+/* --- Detalles --- */
+[data-estilo="synthwave"] .entrada:focus { border-color: var(--cian); box-shadow: 0 0 0 4px rgb(45 226 230 / .18), 0 0 18px -6px var(--cian); }
+[data-estilo="synthwave"] .progreso > i, [data-estilo="synthwave"] .barras-h__barra { box-shadow: 0 0 12px rgb(255 43 214 / .55); }
+[data-estilo="synthwave"] .chip[aria-pressed="true"] { box-shadow: 0 0 16px -6px var(--color); }
+[data-estilo="synthwave"][data-tema="claro"] .aviso { background: #2A1638; }
+[data-estilo="synthwave"][data-tema="claro"] .aviso__accion { color: #7FF0E8; }
+[data-estilo="synthwave"] .vacio { background: rgb(18 7 37 / .6); }
+[data-estilo="synthwave"][data-tema="claro"] .vacio { background: rgb(255 247 251 / .7); }

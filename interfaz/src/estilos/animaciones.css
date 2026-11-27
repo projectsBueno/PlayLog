@@ -1,0 +1,84 @@
+/* =====================================================================
+   ANIMACIONES
+   ---------------------------------------------------------------------
+   Reglas de oro para que vayan fluidas también en el móvil:
+     - solo se animan "transform" y "opacity" (la tarjeta gráfica las mueve sin recalcular la página),
+     - nada se anima sin parar salvo lo de "Jugando ahora" (que puedes apagar),
+     - si el sistema pide "reducir movimiento" o apagas las animaciones, todo pasa a ser instantáneo.
+   ===================================================================== */
+
+@keyframes girar { to { rotate: 360deg; } }
+@keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes brillo-carga { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
+@keyframes latido { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(2.2); opacity: 0; } }
+@keyframes respirar { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: .95; transform: scale(1.08); } }
+@keyframes estallar { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 70% { transform: scale(.92); } 100% { transform: scale(1); } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes aparecer-escala { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes subir-hoja { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes desvanecer-entrar { from { opacity: 0; } to { opacity: 1; } }
+@keyframes barra-tiempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes rellenar { from { stroke-dashoffset: var(--longitud); } }
+@keyframes temblor { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes destello { 0% { box-shadow: 0 0 0 0 rgb(var(--acento-rgb) / .55); } 100% { box-shadow: 0 0 0 14px rgb(var(--acento-rgb) / 0); } }
+
+/* El ángulo del borde giratorio de "Jugando ahora" (con @property el navegador sabe animar un ángulo) */
+@property --giro { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes giro-borde { to { --giro: 360deg; } }
+
+/* Entrada de ventanas */
+.capa-modal { animation: desvanecer-entrar 220ms ease both; }
+.modal { animation: aparecer-escala 360ms var(--curva-salida) both; }
+@media (max-width: 720px) { .modal { animation: subir-hoja 420ms var(--curva-salida) both; } }
+.modal.sin-entrada, .capa-modal.sin-entrada { animation: none; }
+
+/* Las secciones de cada página aparecen escalonadas al entrar */
+.entrada-escalonada > * { animation: aparecer 520ms var(--curva-salida) both; }
+.entrada-escalonada > *:nth-child(2) { animation-delay: 50ms; }
+.entrada-escalonada > *:nth-child(3) { animation-delay: 100ms; }
+.entrada-escalonada > *:nth-child(4) { animation-delay: 150ms; }
+.entrada-escalonada > *:nth-child(5) { animation-delay: 200ms; }
+.entrada-escalonada > *:nth-child(n+6) { animation-delay: 250ms; }
+
+.estallar { animation: estallar 480ms var(--curva-rebote); }
+.temblar { animation: temblor 380ms ease; }
+
+/* =====================================================================
+   View Transitions (cambio de página, de tema y apertura de fichas)
+   ===================================================================== */
+::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--curva-salida); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
+
+/* Cambio de página: la página sale hacia un lado y la nueva entra desde el otro */
+html[data-transicion="pagina"]::view-transition-old(contenido) { animation: vt-salir 200ms ease-in both; }
+html[data-transicion="pagina"]::view-transition-new(contenido) { animation: vt-entrar 420ms var(--curva-salida) both; }
+html[data-transicion="pagina"]::view-transition-group(contenido) { animation: none; }
+@keyframes vt-salir { to { opacity: 0; transform: translateX(calc(var(--vt-sentido, 1) * -28px)); } }
+@keyframes vt-entrar { from { opacity: 0; transform: translateX(calc(var(--vt-sentido, 1) * 36px)); } }
+
+/* Cambio de tema o de estilo: el nuevo aspecto se abre en círculo desde donde has pulsado */
+html[data-transicion="tema"] * { view-transition-name: none !important; }
+html[data-transicion="tema"]::view-transition-old(root) { animation: none; }
+html[data-transicion="tema"]::view-transition-new(root) { animation: vt-revelar 760ms var(--curva-salida) both; }
+@keyframes vt-revelar {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%)); }
+  to { clip-path: circle(var(--vt-radio, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%)); }
+}
+
+/* Ficha de un juego: la portada viaja desde la rejilla hasta la ficha (y vuelve al cerrar) */
+html[data-transicion="ficha"]::view-transition-group(portada-viajera) { animation-duration: 480ms; z-index: 50; }
+html[data-transicion="ficha"]::view-transition-old(portada-viajera),
+html[data-transicion="ficha"]::view-transition-new(portada-viajera) { height: 100%; object-fit: cover; animation-duration: 480ms; }
+html[data-transicion="ficha"]::view-transition-old(root) { animation: 260ms ease both vt-desvanecer; }
+html[data-transicion="ficha"]::view-transition-new(root) { animation: 300ms ease both desvanecer-entrar; }
+@keyframes vt-desvanecer { to { opacity: 0; } }
+
+/* =====================================================================
+   Sin animaciones (tu ajuste o el del sistema)
+   ===================================================================== */
+[data-movimiento="reducido"] *, [data-movimiento="reducido"] *::before, [data-movimiento="reducido"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}

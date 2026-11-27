@@ -1,0 +1,230 @@
+/* =====================================================================
+   BASE: variables de diseño, reinicio y tipografía
+   ---------------------------------------------------------------------
+   Toda la app se pinta con "variables CSS" (--fondo, --acento...). Cada estilo (medieval,
+   synthwave...) solo cambia el valor de esas variables y añade sus adornos: por eso cambiar
+   de estilo es instantáneo y no hace falta tocar los componentes.
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+  /* Colores (Moderno · oscuro) */
+  --fondo: #13101E;
+  --fondo-app:
+    radial-gradient(ellipse 70% 50% at 12% -10%, rgb(var(--acento-rgb) / .10), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, rgb(140 100 255 / .12), transparent 60%),
+    linear-gradient(180deg, #15111F 0%, #110E1A 100%);
+  --superficie: #1C1830;
+  --superficie-2: #241F3D;
+  --superficie-3: #2E2850;
+  --superficie-cristal: rgb(28 24 48 / .82);
+  --borde: rgb(255 255 255 / .075);
+  --borde-fuerte: rgb(255 255 255 / .14);
+  --texto: #F4F1FF;
+  --texto-suave: #ABA5C6;
+  --texto-tenue: #79738F;
+  --capa: 255 255 255;               /* para velos: rgb(var(--capa) / .06) */
+  --sombra-color: 0 0 0;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / .35);
+  --sombra-2: 0 12px 32px -14px rgb(0 0 0 / .7);
+  --sombra-3: 0 30px 80px -24px rgb(0 0 0 / .85);
+  --brillo-interior: inset 0 1px 0 rgb(255 255 255 / .05);
+  --verde: #3DDBB4;
+  --rojo: #FF5D73;
+
+  /* Acento (Moderno · ámbar por defecto: ver [data-acento] más abajo) */
+  --acento: #FFB23F;
+  --acento-rgb: 255 178 63;
+  --acento-legible: #FFD493;
+  --sobre-acento: #1B1626;
+  --grad-marca: linear-gradient(135deg, #FFC857 0%, #FF9A4D 50%, #FF5D8F 100%);
+  --logo-1: #FFC857; --logo-2: #FF9A4D; --logo-3: #FF5D8F; --logo-figura: #1B1626;   /* colores del logotipo */
+
+  /* Forma */
+  --radio-1: 8px;
+  --radio-2: 12px;
+  --radio-3: 18px;
+  --radio-4: 26px;
+  --radio-boton: 12px;
+  --radio-portada: 14px;
+  --radio-chip: 999px;
+
+  /* Tipografía */
+  --fuente-titulos: 'Chakra Petch', 'Trebuchet MS', system-ui, sans-serif;
+  --fuente-cuerpo: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+  --peso-titulos: 700;
+  --espaciado-titulos: .005em;
+  --transformar-titulos: none;
+
+  /* Movimiento */
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --curva-salida: cubic-bezier(.16, 1, .3, 1);
+  --curva-rebote: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-1: 140ms;
+  --dur-2: 260ms;
+  --dur-3: 460ms;
+
+  /* Medidas */
+  --ancho-portada: 164px;
+  --alto-barra: 64px;
+  --alto-barra-inferior: 68px;
+  --ancho-maximo: 1320px;
+  --margen: clamp(16px, 4vw, 40px);
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
+}
+
+/* --- Tema claro (Moderno) --- */
+[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #F4F2FA;
+  --fondo-app:
+    radial-gradient(ellipse 70% 50% at 12% -10%, rgb(var(--acento-rgb) / .14), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, rgb(140 100 255 / .10), transparent 60%),
+    linear-gradient(180deg, #F7F5FC 0%, #F1EEF8 100%);
+  --superficie: #FFFFFF;
+  --superficie-2: #F3F0FA;
+  --superficie-3: #E8E3F4;
+  --superficie-cristal: rgb(255 255 255 / .86);
+  --borde: rgb(40 25 90 / .09);
+  --borde-fuerte: rgb(40 25 90 / .17);
+  --texto: #1C1730;
+  --texto-suave: #615A7D;
+  --texto-tenue: #8E88A6;
+  --capa: 30 20 70;
+  --sombra-1: 0 1px 2px rgb(60 40 120 / .10);
+  --sombra-2: 0 12px 30px -14px rgb(60 40 120 / .30);
+  --sombra-3: 0 30px 70px -24px rgb(60 40 120 / .40);
+  --brillo-interior: inset 0 1px 0 rgb(255 255 255 / .7);
+  --verde: #0E9F7E;
+  --rojo: #D93353;
+  --acento-legible: #9A5A00;
+}
+
+/* --- Colores de acento (solo estilo Moderno) --- */
+[data-acento="menta"] { --acento: #3DDBB4; --acento-rgb: 61 219 180; --acento-legible: #A9F5DF;
+  --grad-marca: linear-gradient(135deg, #7FF2D2 0%, #3DDBB4 50%, #22A6C9 100%);
+  --logo-1: #7FF2D2; --logo-2: #3DDBB4; --logo-3: #22A6C9; --logo-figura: #062A22; --sobre-acento: #062A22; }
+[data-acento="azul"] { --acento: #7AA7FF; --acento-rgb: 122 167 255; --acento-legible: #C9DAFF;
+  --grad-marca: linear-gradient(135deg, #A9C6FF 0%, #7AA7FF 50%, #8B6CFF 100%);
+  --logo-1: #A9C6FF; --logo-2: #7AA7FF; --logo-3: #8B6CFF; --logo-figura: #0E1838; --sobre-acento: #0E1838; }
+[data-acento="rosa"] { --acento: #FF5D8F; --acento-rgb: 255 93 143; --acento-legible: #FFC2D4;
+  --grad-marca: linear-gradient(135deg, #FF9AB8 0%, #FF5D8F 50%, #C94BFF 100%); --sobre-acento: #2A0A16;
+  --logo-1: #FF9AB8; --logo-2: #FF5D8F; --logo-3: #C94BFF; --logo-figura: #2A0A16; }
+[data-acento="violeta"] { --acento: #B79CFF; --acento-rgb: 183 156 255; --acento-legible: #DED2FF;
+  --grad-marca: linear-gradient(135deg, #D9CCFF 0%, #B79CFF 50%, #7A5CFF 100%);
+  --logo-1: #D9CCFF; --logo-2: #B79CFF; --logo-3: #7A5CFF; --logo-figura: #1A1238; --sobre-acento: #1A1238; }
+[data-tema="claro"][data-acento="menta"] { --acento-legible: #0B7A62; }
+[data-tema="claro"][data-acento="azul"] { --acento-legible: #2F55B0; }
+[data-tema="claro"][data-acento="rosa"] { --acento-legible: #B0204F; }
+[data-tema="claro"][data-acento="violeta"] { --acento-legible: #5B3FC4; }
+
+/* --- Tamaño de las portadas --- */
+[data-portadas="pequeno"] { --ancho-portada: 124px; }
+[data-portadas="grande"] { --ancho-portada: 212px; }
+@media (max-width: 720px) {   /* en el móvil: 3 columnas (normal), 4 (pequeñas) o 2 (grandes) */
+  :root { --ancho-portada: 100px; }
+  [data-portadas="pequeno"] { --ancho-portada: 74px; }
+  [data-portadas="grande"] { --ancho-portada: 150px; }
+}
+
+/* =====================================================================
+   Reinicio
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-barra) + 16px);
+  font-synthesis: none;          /* nunca "inventar" negritas o cursivas que la letra no trae: se ven borrosas */
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fondo-app);
+  background-color: var(--fondo);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: var(--fuente-cuerpo);
+  font-size: .9375rem;            /* 15px; en "rem" para que cada estilo pueda agrandar o achicar todo el texto a la vez */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--espaciado-titulos);
+  text-transform: var(--transformar-titulos);
+  line-height: 1.15;
+}
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: rgb(var(--acento-rgb) / .35); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* Barras de desplazamiento finas */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--capa) / .18) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--capa) / .16); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--capa) / .28); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Texto solo para lectores de pantalla (accesibilidad) */
+.solo-lector {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* =====================================================================
+   Estructura general
+   ===================================================================== */
+.app { min-height: 100dvh; display: flex; flex-direction: column; isolation: isolate; }
+.contenido {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: calc(var(--alto-barra) + 28px) var(--margen) 72px;
+  flex: 1;
+  view-transition-name: contenido;
+}
+@media (max-width: 720px) {
+  .contenido { padding-top: calc(var(--alto-barra) + 16px); padding-bottom: calc(var(--alto-barra-inferior) + 96px + var(--seguro-abajo)); }
+}
+
+.pila { display: flex; flex-direction: column; gap: var(--hueco, 16px); }
+.fila { display: flex; align-items: center; gap: var(--hueco, 10px); flex-wrap: wrap; }
+.fila--entre { justify-content: space-between; }
+.fila--fin { justify-content: flex-end; }
+.crece { flex: 1 1 auto; min-width: 0; }
+.seccion { margin-top: clamp(28px, 5vw, 48px); }
+.texto-suave { color: var(--texto-suave); }
+.texto-tenue { color: var(--texto-tenue); }
+.texto-acento { color: var(--acento-legible); }
+.pequeno { font-size: .86rem; }
+.titulos { font-family: var(--fuente-titulos); }
+.cortar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dos-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 28px); }
+@media (max-width: 900px) { .dos-columnas { grid-template-columns: 1fr; } }
+
+/* Imagen de fondo elegida por ti (Personalizar → Imagen de fondo) */
+.fondo-personal {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-size: cover; background-position: center;
+}
+.fondo-personal::after { content: ""; position: absolute; inset: 0; background: var(--fondo); opacity: var(--oscurecer, .7); }
+
+/* Mostrar u ocultar según el tamaño de pantalla */
+.solo-movil { display: none !important; }
+@media (max-width: 720px) {
+  .solo-movil { display: inline-flex !important; }
+  .solo-escritorio { display: none !important; }
+}

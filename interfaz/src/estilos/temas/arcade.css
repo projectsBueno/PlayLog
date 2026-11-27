@@ -1,0 +1,174 @@
+/* =====================================================================
+   ESTILO ARCADE · máquina recreativa de 8 bits: píxeles, arcoíris y marcadores
+   ---------------------------------------------------------------------
+   Truco de letras: 'Press Start 2P' es una letra de píxeles que solo se ve nítida a 8, 16,
+   24 o 32 px, así que se usa únicamente en títulos con esos tamaños exactos. Los números
+   y el resto de títulos van con 'VT323' (letra de terminal) y el texto con 'Space Mono'.
+   ===================================================================== */
+
+[data-estilo="arcade"] {
+  color-scheme: dark;
+  font-size: 93.75%;                   /* Space Mono es muy ancha: un poco más pequeña cabe mejor */
+  --arcoiris: linear-gradient(90deg, #FF3B3B 0 16.66%, #FF9F1C 16.66% 33.33%, #FFE14D 33.33% 50%, #3CFF6E 50% 66.66%, #2EC4FF 66.66% 83.33%, #8F5BFF 83.33%);
+  --fondo: #0B0618;
+  --fondo-app:
+    radial-gradient(circle at 1px 1px, rgb(143 91 255 / .26) 1px, transparent 1.6px) 0 0 / 16px 16px,
+    radial-gradient(ellipse 70% 50% at 50% -12%, rgb(60 255 110 / .09), transparent 62%),
+    linear-gradient(180deg, #0E0820 0%, #090515 100%);
+  --superficie: #150C2B;
+  --superficie-2: #1D1238;
+  --superficie-3: #271A48;
+  --superficie-cristal: rgb(16 9 34 / .94);
+  --borde: #33245E;
+  --borde-fuerte: #5A44A0;
+  --texto: #F4F1FF;
+  --texto-suave: #A99BD6;
+  --texto-tenue: #7566A8;
+  --capa: 200 180 255;
+  --sombra-1: 2px 2px 0 rgb(0 0 0 / .45);
+  --sombra-2: 4px 4px 0 rgb(0 0 0 / .5);
+  --sombra-3: 8px 8px 0 rgb(0 0 0 / .55);
+  --brillo-interior: 0 0 0 transparent;
+  --verde: #3CFF6E;
+  --rojo: #FF3B3B;
+  --acento: #3CFF6E;
+  --acento-rgb: 60 255 110;
+  --acento-legible: #8DFFAA;
+  --sobre-acento: #062010;
+  --grad-marca: linear-gradient(180deg, #B6FFC8 0%, #3CFF6E 50%, #12B83E 100%);
+  --marco: #5A44A0;                     /* color del "borde de píxeles" */
+  --logo-1: #B6FFC8; --logo-2: #3CFF6E; --logo-3: #12B83E; --logo-figura: #062010;
+  --radio-1: 0; --radio-2: 0; --radio-3: 0; --radio-4: 0; --radio-boton: 0; --radio-portada: 0; --radio-chip: 0;
+  --fuente-titulos: 'VT323', 'Space Mono', ui-monospace, monospace;
+  --fuente-cuerpo: 'Space Mono', ui-monospace, 'Courier New', monospace;
+  --fuente-mono: 'Space Mono', ui-monospace, monospace;
+  --fuente-pixel: 'Press Start 2P', 'VT323', monospace;
+  --peso-titulos: 400;
+  --espaciado-titulos: .02em;
+  --transformar-titulos: none;
+}
+
+[data-estilo="arcade"][data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #F1E9D6;
+  --fondo-app:
+    radial-gradient(circle at 1px 1px, rgb(30 27 46 / .14) 1px, transparent 1.6px) 0 0 / 16px 16px,
+    linear-gradient(180deg, #F4EDDC 0%, #EDE3CC 100%);
+  --superficie: #FBF6EA;
+  --superficie-2: #F2EAD8;
+  --superficie-3: #E8DDC6;
+  --superficie-cristal: rgb(248 242 228 / .95);
+  --borde: #CFC2A6;
+  --borde-fuerte: #1E1B2E;
+  --texto: #1E1B2E;
+  --texto-suave: #4F4A66;
+  --texto-tenue: #7C7690;
+  --capa: 30 27 46;
+  --sombra-1: 2px 2px 0 rgb(30 27 46 / .25);
+  --sombra-2: 4px 4px 0 rgb(30 27 46 / .25);
+  --sombra-3: 8px 8px 0 rgb(30 27 46 / .3);
+  --verde: #12893A;
+  --rojo: #D42820;
+  --acento: #E4322B;
+  --acento-rgb: 228 50 43;
+  --acento-legible: #B3201A;
+  --sobre-acento: #FFFFFF;
+  --grad-marca: linear-gradient(180deg, #FF7A5C 0%, #E4322B 50%, #A8170F 100%);
+  --marco: #1E1B2E;
+  --logo-1: #FF7A5C; --logo-2: #E4322B; --logo-3: #A8170F; --logo-figura: #FFFFFF;
+}
+
+/* Todo cuadrado, como los píxeles (también los puntos y los interruptores) */
+[data-estilo="arcade"] *, [data-estilo="arcade"] *::before, [data-estilo="arcade"] *::after { border-radius: 0 !important; }
+[data-estilo="arcade"] .boton.cargando::after { border-radius: 50% !important; }
+
+/* Líneas de televisor antiguo, solo en el fondo (detrás del contenido) */
+[data-estilo="arcade"]:not([data-tema="claro"]) .app:not(.app--con-fondo)::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / .22) 0 1px, transparent 1px 3px);
+}
+
+/* --- Bordes de píxeles: un marco con las esquinas "mordidas" hecho con 4 sombras --- */
+[data-estilo="arcade"] :is(.panel:not(.panel--suave), .marcador, .modal, .tarjeta-saga, .tarjeta-lista, .menu-flotante, .aviso, .tabla-contenedor, .opcion-descarga) {
+  border-color: transparent;
+  box-shadow: 0 -3px 0 var(--marco), 0 3px 0 var(--marco), -3px 0 0 var(--marco), 3px 0 0 var(--marco);
+}
+[data-estilo="arcade"] :is(.tarjeta-saga, .tarjeta-lista):hover {
+  box-shadow: 0 -3px 0 var(--acento), 0 3px 0 var(--acento), -3px 0 0 var(--acento), 3px 0 0 var(--acento), 9px 9px 0 rgb(0 0 0 / .35);
+}
+[data-estilo="arcade"] .ahora { background: var(--color-juego); padding: 3px; }
+[data-estilo="arcade"] .ahora__interior { border-radius: 0 !important; }
+
+/* --- Letras de píxel en títulos (tamaños exactos: 32, 24, 16 y 8 px) --- */
+[data-estilo="arcade"] :is(.cabecera-pagina__titulo, .marca__nombre, .titulo-seccion h2, .modal__titulo, .panel__titulo, .vacio__titulo, .confirmar__titulo, .acceso__titulo, .sorteo__titulo, .personalizar__titulo) {
+  font-family: var(--fuente-pixel); font-weight: 400; letter-spacing: 0; text-transform: uppercase; line-height: 1.5;
+}
+[data-estilo="arcade"] .cabecera-pagina__titulo { font-size: 32px; line-height: 1.25; text-shadow: 4px 4px 0 #8F5BFF; }
+[data-estilo="arcade"][data-tema="claro"] .cabecera-pagina__titulo { text-shadow: 4px 4px 0 #2EC4FF; }
+[data-estilo="arcade"] :is(.acceso__titulo, .sorteo__titulo) { font-size: 24px; }
+[data-estilo="arcade"] :is(.titulo-seccion h2, .modal__titulo, .confirmar__titulo, .marca__nombre) { font-size: 16px; }
+[data-estilo="arcade"] :is(.panel__titulo, .vacio__titulo, .personalizar__titulo) { font-size: 16px; }
+[data-estilo="arcade"] .marca__nombre { background: var(--arcoiris); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 720px) {
+  [data-estilo="arcade"] .cabecera-pagina__titulo { font-size: 24px; text-shadow: 3px 3px 0 #8F5BFF; }
+  [data-estilo="arcade"] :is(.acceso__titulo, .sorteo__titulo) { font-size: 16px; }
+}
+[data-estilo="arcade"] .titulo-seccion h2::before { width: 12px; height: 12px; background: var(--acento); box-shadow: 3px 3px 0 rgb(0 0 0 / .4); }
+[data-estilo="arcade"] .cabecera-pagina__antetitulo { font-family: var(--fuente-pixel); font-size: 8px; letter-spacing: .1em; }
+[data-estilo="arcade"] .cabecera-pagina__antetitulo::before { width: 48px; height: 8px; background: var(--arcoiris); }
+
+/* Títulos de juegos y números grandes con la letra de terminal */
+[data-estilo="arcade"] :is(.ficha__titulo) { font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1; }
+[data-estilo="arcade"] .ahora__titulo { font-size: clamp(1.5rem, 2.6vw, 1.8rem); line-height: 1.05; }
+[data-estilo="arcade"] :is(.tarjeta-saga__titulo, .tarjeta-lista__titulo) { font-size: 1.4rem; }
+[data-estilo="arcade"] .marcador__numero { font-size: clamp(2.4rem, 4.6vw, 3.2rem); }
+[data-estilo="arcade"] .grupo-letra { font-family: var(--fuente-pixel); font-size: 16px; }
+[data-estilo="arcade"] .portada__iniciales { font-family: var(--fuente-pixel); font-size: clamp(12px, calc(var(--ancho-portada) * .14), 24px); line-height: 1.4; text-shadow: 3px 3px 0 rgb(0 0 0 / .45); }
+[data-estilo="arcade"] .portada__nota { font-size: 1.15rem; background: #0B0618; border: 2px solid var(--acento); color: var(--acento); box-shadow: none; }
+
+/* --- Botones de máquina recreativa (con relieve, y se "hunden" al pulsar) --- */
+[data-estilo="arcade"] .boton {
+  --b: var(--marco);
+  border-color: transparent; text-transform: uppercase; font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  box-shadow: 0 -2px 0 var(--b), 0 2px 0 var(--b), -2px 0 0 var(--b), 2px 0 0 var(--b), inset -3px -3px 0 rgb(0 0 0 / .3), inset 3px 3px 0 rgb(255 255 255 / .1);
+}
+[data-estilo="arcade"] .boton:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 -2px 0 var(--b), 0 2px 0 var(--b), -2px 0 0 var(--b), 2px 0 0 var(--b), inset 3px 3px 0 rgb(0 0 0 / .3); }
+[data-estilo="arcade"] .boton--primario { --b: #0C6B28; background: var(--acento); color: var(--sobre-acento); }
+[data-estilo="arcade"] .boton--primario:hover:not(:disabled) { background: #6DFF92; filter: none;
+  box-shadow: 0 -2px 0 var(--b), 0 2px 0 var(--b), -2px 0 0 var(--b), 2px 0 0 var(--b), inset -3px -3px 0 rgb(0 0 0 / .25), inset 3px 3px 0 rgb(255 255 255 / .3); }
+[data-estilo="arcade"][data-tema="claro"] .boton--primario { --b: #7A0F0A; }
+[data-estilo="arcade"][data-tema="claro"] .boton--primario:hover:not(:disabled) { background: #F04A3F; }
+[data-estilo="arcade"] .boton--fantasma { box-shadow: none; }
+[data-estilo="arcade"] .boton--fantasma:active:not(:disabled) { box-shadow: none; }
+[data-estilo="arcade"] .boton-flotante { background: var(--acento); box-shadow: 0 -3px 0 #0C6B28, 0 3px 0 #0C6B28, -3px 0 0 #0C6B28, 3px 0 0 #0C6B28, inset -4px -4px 0 rgb(0 0 0 / .25); }
+[data-estilo="arcade"][data-tema="claro"] .boton-flotante { box-shadow: 0 -3px 0 #7A0F0A, 0 3px 0 #7A0F0A, -3px 0 0 #7A0F0A, 3px 0 0 #7A0F0A, inset -4px -4px 0 rgb(0 0 0 / .2); }
+[data-estilo="arcade"] .nav-principal { border-width: 2px; border-color: var(--marco); }
+[data-estilo="arcade"] .nav-principal__enlace { text-transform: uppercase; font-size: .78rem; }
+[data-estilo="arcade"] .nav-principal__indicador { background: var(--acento); box-shadow: none; }
+[data-estilo="arcade"] .nav-principal__enlace[aria-current="page"] { color: var(--sobre-acento); }
+[data-estilo="arcade"] .barra-inferior__enlace[aria-current="page"] .barra-inferior__icono { background: var(--acento); color: var(--sobre-acento); }
+[data-estilo="arcade"] .chip-estado { text-transform: uppercase; font-size: .68rem; }
+[data-estilo="arcade"] .entrada { border-width: 2px; }
+[data-estilo="arcade"] .entrada:focus { box-shadow: 4px 4px 0 rgb(var(--acento-rgb) / .5); }
+
+/* --- Portadas con marco de cartucho --- */
+[data-estilo="arcade"] .portada { box-shadow: 0 0 0 2px #000, 4px 4px 0 2px rgb(0 0 0 / .45); }
+[data-estilo="arcade"][data-tema="claro"] .portada { box-shadow: 0 0 0 2px #1E1B2E, 4px 4px 0 2px rgb(30 27 46 / .25); }
+[data-estilo="arcade"] .portada::after { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12); background: none; }
+[data-estilo="arcade"] .portada__estado { height: 6px; }
+@media (hover: hover) {
+  [data-estilo="arcade"] .tarjeta-juego:hover .portada { transform: translate(-3px, -3px); box-shadow: 0 0 0 2px var(--acento), 7px 7px 0 2px rgb(0 0 0 / .45); }
+}
+[data-estilo="arcade"] :is(.fila-juego__mini, .actividad__mini, .paleta__mini, .tabla-juegos__mini, .sugerencia) .portada { box-shadow: 0 0 0 1px #000; }
+
+/* --- Detalles --- */
+[data-estilo="arcade"] .progreso { height: 10px; }
+[data-estilo="arcade"] .progreso > i { background: repeating-linear-gradient(90deg, var(--acento) 0 8px, transparent 8px 10px); }
+[data-estilo="arcade"] .barra-nota__segmentos i { height: 12px; }
+[data-estilo="arcade"] .barra-nota__segmentos i::after { background: var(--acento); }
+[data-estilo="arcade"] .interruptor__pista::after { box-shadow: none; }
+[data-estilo="arcade"] .vacio { border-width: 3px; border-style: dashed; }
+[data-estilo="arcade"] .vacio__icono { animation: none; box-shadow: 4px 4px 0 rgb(0 0 0 / .35); }
+[data-estilo="arcade"][data-tema="claro"] .aviso { background: #1E1B2E; }
+[data-estilo="arcade"][data-tema="claro"] .aviso__accion { color: #FFE14D; }
+[data-estilo="arcade"] .ficha__notas { border-left-width: 4px; }

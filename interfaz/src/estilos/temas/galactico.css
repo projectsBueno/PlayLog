@@ -1,0 +1,181 @@
+/* =====================================================================
+   ESTILO GALÁCTICO · puente de mando de una nave, campo de estrellas y hologramas
+   (diseño original: sin logotipos ni nombres de ninguna saga)
+   ===================================================================== */
+
+/* --- Oscuro: el espacio profundo --- */
+[data-estilo="galactico"] {
+  color-scheme: dark;
+  --fondo: #05070D;
+  --fondo-app:
+    radial-gradient(ellipse 55% 40% at 88% -8%, rgb(79 216 255 / .12), transparent 60%),
+    radial-gradient(ellipse 50% 45% at -5% 105%, rgb(110 80 255 / .12), transparent 60%),
+    linear-gradient(180deg, #070A13 0%, #04060B 100%);
+  --superficie: #0B1220;
+  --superficie-2: #111B2E;
+  --superficie-3: #17243B;
+  --superficie-cristal: rgb(7 11 20 / .86);
+  --borde: #1C2B44;
+  --borde-fuerte: #2C4468;
+  --texto: #DCE7F5;
+  --texto-suave: #8CA3C2;
+  --texto-tenue: #5F7493;
+  --capa: 160 200 255;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / .6);
+  --sombra-2: 0 14px 34px -16px rgb(0 0 0 / .95);
+  --sombra-3: 0 30px 80px -24px rgb(0 0 0 / .95);
+  --brillo-interior: inset 0 1px 0 rgb(160 200 255 / .05);
+  --verde: #4FE3B0;
+  --rojo: #FF5468;
+  --acento: #4FD8FF;
+  --acento-rgb: 79 216 255;
+  --acento-legible: #9FE9FF;
+  --sobre-acento: #02121A;
+  --grad-marca: linear-gradient(135deg, #C2F3FF 0%, #4FD8FF 50%, #1C8FD0 100%);
+  --esquina: rgb(79 216 255 / .75);                    /* las "escuadras" de las esquinas del HUD */
+  --logo-1: #C2F3FF; --logo-2: #4FD8FF; --logo-3: #1C8FD0; --logo-figura: #02121A;
+  --radio-1: 2px; --radio-2: 3px; --radio-3: 4px; --radio-4: 6px;
+  --radio-boton: 2px; --radio-portada: 3px; --radio-chip: 2px;
+  --fuente-titulos: 'Orbitron', 'Exo 2', system-ui, sans-serif;
+  --fuente-cuerpo: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-mono: 'Share Tech Mono', ui-monospace, monospace;
+  --peso-titulos: 700;
+  --espaciado-titulos: .04em;
+  --transformar-titulos: none;
+}
+
+/* --- Claro: cubierta blanca de una estación espacial, con avisos naranjas --- */
+[data-estilo="galactico"][data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #DCE1E7;
+  --fondo-app:
+    linear-gradient(rgb(26 34 44 / .045) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgb(26 34 44 / .045) 1px, transparent 1px) 0 0 / 28px 100%,
+    radial-gradient(ellipse 60% 40% at 90% -10%, rgb(232 112 26 / .10), transparent 60%),
+    linear-gradient(180deg, #E2E6EB 0%, #D6DCE3 100%);
+  --superficie: #F4F6F8;
+  --superficie-2: #E9EDF1;
+  --superficie-3: #DEE4EA;
+  --superficie-cristal: rgb(240 243 246 / .9);
+  --borde: #C3CBD5;
+  --borde-fuerte: #9AA7B7;
+  --texto: #1A222C;
+  --texto-suave: #56637A;
+  --texto-tenue: #7C889A;
+  --capa: 26 34 44;
+  --sombra-1: 0 1px 2px rgb(26 34 44 / .12);
+  --sombra-2: 0 12px 28px -14px rgb(26 34 44 / .3);
+  --sombra-3: 0 30px 70px -24px rgb(26 34 44 / .4);
+  --brillo-interior: inset 0 1px 0 rgb(255 255 255 / .8);
+  --verde: #12916A;
+  --rojo: #C9283C;
+  --acento: #E8701A;
+  --acento-rgb: 232 112 26;
+  --acento-legible: #B4480A;
+  --sobre-acento: #1C1208;
+  --grad-marca: linear-gradient(135deg, #FFB066 0%, #E8701A 50%, #B4480A 100%);
+  --esquina: rgb(232 112 26 / .8);
+  --logo-1: #FFB066; --logo-2: #E8701A; --logo-3: #B4480A; --logo-figura: #1C1208;
+}
+
+/* Esquinas casi rectas en todo */
+[data-estilo="galactico"] * { border-radius: 3px !important; }
+[data-estilo="galactico"] :is(.ahora__en-vivo i, .tarjeta-juego__marca, .acento span, .interruptor__pista, .boton--redondo) { border-radius: 99px !important; }
+[data-estilo="galactico"] :is(.capa-modal, .barra-superior, .barra-inferior, .tabla-juegos, .tabla-juegos td, .tabla-juegos th, .portada__img, .ahora__fondo, .ficha__fondo, .ficha__resplandor) { border-radius: 0 !important; }
+
+/* --- Campo de estrellas (fijo detrás de todo; se quita si eliges tu propia imagen de fondo) --- */
+[data-estilo="galactico"]:not([data-tema="claro"]) .app:not(.app--con-fondo)::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 24px 36px, #fff, transparent),
+    radial-gradient(1px 1px at 118px 82px, rgb(255 255 255 / .75), transparent),
+    radial-gradient(1.5px 1.5px at 188px 148px, #CFF4FF, transparent),
+    radial-gradient(1px 1px at 62px 192px, rgb(255 255 255 / .6), transparent),
+    radial-gradient(1px 1px at 232px 22px, rgb(255 255 255 / .55), transparent),
+    radial-gradient(1px 1px at 150px 230px, rgb(200 220 255 / .7), transparent);
+  background-size: 260px 260px;
+  opacity: .75;
+}
+[data-estilo="galactico"]:not([data-tema="claro"]) .app:not(.app--con-fondo)::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 80px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 330px 40px, #FFE9C2, transparent),
+    radial-gradient(2px 2px at 400px 300px, rgb(160 230 255 / .9), transparent),
+    radial-gradient(1px 1px at 210px 380px, #fff, transparent);
+  background-size: 470px 470px;
+  opacity: .6;
+}
+
+/* --- Paneles con escuadras de HUD en las cuatro esquinas --- */
+[data-estilo="galactico"] :is(.panel:not(.panel--suave):not(.panel--sin-relleno), .marcador, .modal) {
+  background:
+    linear-gradient(var(--esquina), var(--esquina)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--esquina), var(--esquina)) bottom right / 1px 14px no-repeat,
+    linear-gradient(180deg, rgb(var(--acento-rgb) / .045), transparent 35%),
+    var(--superficie);
+}
+[data-estilo="galactico"] .barra-superior { box-shadow: 0 1px 0 rgb(var(--acento-rgb) / .12); }
+
+/* --- Títulos: letras de consola, en mayúsculas y espaciadas --- */
+[data-estilo="galactico"] :is(.cabecera-pagina__titulo, .titulo-seccion h2, .modal__titulo, .panel__titulo, .marca__nombre, .vacio__titulo) {
+  text-transform: uppercase; letter-spacing: .08em;
+}
+[data-estilo="galactico"] .cabecera-pagina__titulo { font-size: clamp(1.8rem, 4.4vw, 2.8rem); text-shadow: 0 0 24px rgb(var(--acento-rgb) / .35); }
+[data-estilo="galactico"][data-tema="claro"] .cabecera-pagina__titulo { text-shadow: none; }
+[data-estilo="galactico"] .titulo-seccion h2 { font-size: 1.04rem; }
+[data-estilo="galactico"] .titulo-seccion h2::before { width: 8px; height: 8px; rotate: 45deg; background: var(--acento); box-shadow: 0 0 10px var(--acento); }
+[data-estilo="galactico"] .modal__titulo { font-size: 1.1rem; }
+[data-estilo="galactico"] :is(.ficha__titulo) { font-size: clamp(1.4rem, 3vw, 2.1rem); }
+[data-estilo="galactico"] .ahora__titulo { font-size: clamp(1.05rem, 1.9vw, 1.25rem); }
+[data-estilo="galactico"] .cabecera-pagina__antetitulo::before { width: 18px; height: 1px; background: var(--acento); box-shadow: 0 0 6px var(--acento); }
+[data-estilo="galactico"] .cabecera-pagina__antetitulo::after { content: "▮"; font-size: .9em; color: var(--acento); }
+[data-estilo="galactico"] .marca__nombre { font-size: 1.08rem; letter-spacing: .14em; }
+
+/* Datos con letra de terminal */
+[data-estilo="galactico"] :is(.cabecera-pagina__antetitulo, .tarjeta-juego__meta, .fila-juego__meta, .chip-estado, .etiqueta,
+  .marcador__rotulo, .actividad__cuando, .titulo-seccion__detalle, .paleta__grupo, .menu-flotante__titulo, .ficha__hechos dt, .campo__etiqueta) {
+  font-family: var(--fuente-mono); letter-spacing: .05em;
+}
+[data-estilo="galactico"] :is(.chip-estado, .campo__etiqueta, .ficha__hechos dt) { text-transform: uppercase; font-size: .72rem; }
+
+/* --- Botones: holograma --- */
+[data-estilo="galactico"] .boton { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; }
+[data-estilo="galactico"] .boton--pequeno { font-size: .72rem; }
+[data-estilo="galactico"] .boton--primario {
+  background: linear-gradient(180deg, #8BE9FF 0%, #3CC6F2 55%, #1FA3DA 100%); color: #02121A;
+  box-shadow: 0 0 0 1px rgb(79 216 255 / .55), 0 0 22px -6px rgb(79 216 255 / .85), inset 0 1px 0 rgb(255 255 255 / .45);
+}
+[data-estilo="galactico"] .boton--primario:hover:not(:disabled) {
+  background: linear-gradient(180deg, #A6EEFF 0%, #4FD2FA 55%, #26AEE4 100%);
+  box-shadow: 0 0 0 1px rgb(79 216 255 / .8), 0 0 30px -4px rgb(79 216 255 / .95), inset 0 1px 0 rgb(255 255 255 / .5);
+}
+[data-estilo="galactico"][data-tema="claro"] .boton--primario {
+  background: linear-gradient(180deg, #FF9B4A 0%, #E8701A 60%, #C95B0E 100%); color: #1C1208;
+  box-shadow: 0 0 0 1px rgb(180 72 10 / .5), 0 8px 18px -10px rgb(232 112 26 / .9), inset 0 1px 0 rgb(255 255 255 / .4);
+}
+[data-estilo="galactico"][data-tema="claro"] .boton--primario:hover:not(:disabled) { background: linear-gradient(180deg, #FFAA5F 0%, #F07A22 60%, #D06212 100%); }
+[data-estilo="galactico"] .boton:not(.boton--primario):not(.boton--fantasma):hover:not(:disabled) { border-color: rgb(var(--acento-rgb) / .55); box-shadow: 0 0 14px -6px rgb(var(--acento-rgb) / .8); }
+[data-estilo="galactico"] .nav-principal__indicador { background: rgb(var(--acento-rgb) / .1); box-shadow: inset 0 0 0 1px rgb(var(--acento-rgb) / .4), 0 0 16px -6px rgb(var(--acento-rgb) / .9); }
+[data-estilo="galactico"] .nav-principal__enlace { text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; }
+
+/* --- Portadas: línea de luz al pasar --- */
+[data-estilo="galactico"] .portada::after { box-shadow: inset 0 0 0 1px rgb(160 220 255 / .12); }
+@media (hover: hover) {
+  [data-estilo="galactico"] .tarjeta-juego:hover .portada { box-shadow: 0 0 0 1px rgb(var(--acento-rgb) / .8), 0 0 28px -8px rgb(var(--acento-rgb) / .8), var(--sombra-2); }
+}
+[data-estilo="galactico"] .portada__nota { font-family: var(--fuente-mono); background: rgb(2 10 18 / .85); border-color: rgb(79 216 255 / .45); color: #9FE9FF; }
+
+/* --- Detalles --- */
+[data-estilo="galactico"] .progreso > i, [data-estilo="galactico"] .barras-h__barra { box-shadow: 0 0 10px rgb(var(--acento-rgb) / .6); }
+[data-estilo="galactico"] .entrada:focus { box-shadow: 0 0 0 1px rgb(var(--acento-rgb) / .6), 0 0 18px -6px rgb(var(--acento-rgb) / .8); }
+[data-estilo="galactico"] .vacio { border-style: dashed; border-color: rgb(var(--acento-rgb) / .3); }
+[data-estilo="galactico"] .grupo-letra { font-size: 1.1rem; letter-spacing: .1em; }
+[data-estilo="galactico"][data-tema="claro"] .aviso { background: #1A222C; }
+[data-estilo="galactico"][data-tema="claro"] .aviso__accion { color: #FFB066; }

@@ -1,0 +1,26 @@
+TIPOGRAFÍAS INCLUIDAS EN PLAYLOG
+================================
+
+Todas son tipografías libres (gratuitas, también para uso comercial) publicadas en Google Fonts.
+Se incluyen recortadas ("subset") a los caracteres del español para que pesen poco, lo cual
+está permitido por sus licencias. Ninguna se vende ni se distribuye por separado.
+
+Licencia SIL Open Font License 1.1 (texto completo en OFL.txt):
+  - Chakra Petch ........ Cadson Demak
+  - Figtree ............. The Figtree Project Authors (Erik Kennedy)
+  - Cinzel .............. Natanael Gama
+  - Cinzel Decorative ... Natanael Gama
+  - EB Garamond ......... The EB Garamond Project Authors (Georg Duffner, Octavio Pardo)
+  - Orbitron ............ The Orbitron Project Authors (Matt McInerney)
+  - Exo 2 ............... The Exo 2 Project Authors (Natanael Gama)
+  - Share Tech Mono ..... Carrois Type Design
+  - Russo One ........... Jovanny Lemonad
+  - Rajdhani ............ Indian Type Foundry
+  - Press Start 2P ...... CodeMan38
+  - Space Mono .......... Google / Colophon Foundry
+  - VT323 ............... Peter Hull
+  - Audiowide ........... Astigmatic (Brian J. Bonislawsky)
+  - Outfit .............. The Outfit Project Authors (Rodrigo Fuenzalida)
+
+Licencia Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0):
+  - Yellowtail .......... Astigmatic (Brian J. Bonislawsky)
